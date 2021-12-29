@@ -132,3 +132,18 @@ public interface FooExtended extends Baz, Bar {
 ```
 It's important to note that we have to be careful. Adding too many default methods to the interface is not a very good architectural decision. This should be considered a compromise, only to be used when required for upgrading existing interfaces without breaking backward compatibility.
 
+### Instantiate Functional Interfaces With Lambda Expressions
+The compiler will allow us to use an inner class to instantiate a functional interface; however, this can lead to very verbose code. We should prefer to use lambda expressions:
+```
+Foo foo = parameter -> parameter + " from Foo";
+```
+Over an inner class:
+```
+Foo fooByIC = new Foo() {
+    @Override
+    public String method(String string) {
+        return string + " from Foo";
+    }
+};
+```
+The lambda expression approach can be used for any suitable interface from old libraries. It is usable for interfaces like `Runnable`, `Comparator`, and so on; however, this doesn't mean that we should review our whole older code base and change everything.
