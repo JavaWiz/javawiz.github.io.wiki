@@ -48,12 +48,16 @@ Comparator<Employee> byFirstName = (e1, e2) -> e1.getName().compareTo(e2.getName
 Java 8 introduced many functional interfaces in Java 8 as a part of the java.util.function package which contains over 43 Functional Interfaces.
 
 All of these are a part of 6 main families which are:
+| Functional Interface | Funtion Type | Method |
+| ------------- | ------------- |
+| Predicate | T -> boolean |  boolean test(T t)  |
+| Function | T -> R | R apply(T t) |
 ==============================================================
-Functional Interface Name	Funtion Type		Method
+			
 ==============================================================
-Predicate					T -> boolean        boolean test(T t)
+					
 --------------------------------------------------------------
-Function					T -> R				R apply(T t)
+
 --------------------------------------------------------------
 Supplier					Nothing -> T		T get()
 --------------------------------------------------------------
