@@ -188,3 +188,39 @@ The second option is to perform casting manually, which is not preferred:
 ```
 String result = processor.process((Supplier<String>) () -> "abc");
 ```
+### Use “Effectively Final” Variables
+Accessing a non-final variable inside lambda expressions will cause a compile-time error, but that doesn’t mean that we should mark every target variable as final.
+
+According to the “effectively final” concept, a compiler treats every variable as final as long as it is assigned only once.
+
+It's safe to use such variables inside lambdas because the compiler will control their state and trigger a compile-time error immediately after any attempt to change them.
+
+For example, the following code will not compile:
+````
+public void method() {
+    String localVariable = "Local";
+    Foo foo = parameter -> {
+        String localVariable = parameter;
+        return localVariable;
+    };
+}
+```
+The compiler will inform us that:
+
+Variable 'localVariable' is already defined in the scope.
+This approach should simplify the process of making lambda execution thread-safe.
+
+### Protect Object Variables From Mutation
+One of the main purposes of lambdas is use in parallel computing, which means that they're really helpful when it comes to thread-safety.
+
+The “effectively final” paradigm helps a lot here, but not in every case. Lambdas can't change a value of an object from enclosing scope. But in the case of mutable object variables, a state could be changed inside lambda expressions.
+
+Consider the following code:
+```
+int[] total = new int[1];
+Runnable r = () -> total[0]++;
+r.run();
+```
+This code is legal, as total variable remains “effectively final,” but will the object it references have the same state after execution of the lambda? No!
+
+Keep this example as a reminder to avoid code that can cause unexpected mutations.
