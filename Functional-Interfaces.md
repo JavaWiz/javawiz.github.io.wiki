@@ -48,25 +48,16 @@ Comparator<Employee> byFirstName = (e1, e2) -> e1.getName().compareTo(e2.getName
 Java 8 introduced many functional interfaces in Java 8 as a part of the java.util.function package which contains over 43 Functional Interfaces.
 
 All of these are a part of 6 main families which are:
-| Functional Interface | Funtion Type | Method |
-| ------------- | ------------- |
-| Predicate | T -> boolean |  boolean test(T t)  |
-| Function | T -> R | R apply(T t) |
-==============================================================
-			
-==============================================================
-					
---------------------------------------------------------------
 
---------------------------------------------------------------
-Supplier					Nothing -> T		T get()
---------------------------------------------------------------
-Consumer 					T -> Nothing		void accept(T t)
---------------------------------------------------------------
-UnaryOperator				T -> T				
---------------------------------------------------------------
-BinaryOperator				(T, U) -> R			maxBy(Comparator<? super T> comparator), minBy(Comparator<? super T> comparator)
---------------------------------------------------------------
+| Functional Interface | Funtion Type | Method              |
+| -------------------- | ------------ | ------------------- |
+| Predicate            | T -> boolean |  boolean test(T t)  |
+| Function             | T -> R | R apply(T t)              |
+| Supplier	       | Nothing -> T |	T get()             |
+| Consumer 	       | T -> Nothing |	void accept(T t)    |
+| UnaryOperator	       | T -> T	      |                     |
+| BinaryOperator       | (T, U) -> R  |	maxBy(Comparator<? super T> comparator), minBy(Comparator<? super T> comparator) |
+
 
 ### Functions
 The most simple and general case of a lambda is a functional interface with a method that receives one value and returns another. This function of a single argument is represented by the Function interface, which is parameterized by the types of its argument and a return value:
