@@ -147,3 +147,44 @@ Foo fooByIC = new Foo() {
 };
 ```
 The lambda expression approach can be used for any suitable interface from old libraries. It is usable for interfaces like `Runnable`, `Comparator`, and so on; however, this doesn't mean that we should review our whole older code base and change everything.
+
+### Avoid Overloading Methods With Functional Interfaces as Parameters
+
+We should use methods with different names to avoid collisions:
+```
+public interface Processor {
+    String process(Callable<String> c) throws Exception;
+    String process(Supplier<String> s);
+}
+
+public class ProcessorImpl implements Processor {
+    @Override
+    public String process(Callable<String> c) throws Exception {
+        // implementation details
+    }
+
+    @Override
+    public String process(Supplier<String> s) {
+        // implementation details
+    }
+}
+```
+At first glance, this seems reasonable, but any attempt to execute either of the ProcessorImpl‘s methods:
+```
+String result = processor.process(() -> "abc");
+```
+Ends with an error with the following message:
+```
+Exception in thread "main" java.lang.Error: Unresolved compilation problem: 
+	The method process(Callable<String>) is ambiguous for the type Processor
+```
+To solve this problem, we have two options. The first option is to use methods with different names:
+```
+String processWithCallable(Callable<String> c) throws Exception;
+
+String processWithSupplier(Supplier<String> s);
+```
+The second option is to perform casting manually, which is not preferred:
+```
+String result = processor.process((Supplier<String>) () -> "abc");
+```
