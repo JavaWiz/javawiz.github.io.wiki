@@ -52,7 +52,7 @@ All of these are a part of 6 main families which are:
 | Functional Interface | Funtion Type | Method              |
 | -------------------- | ------------ | ------------------- |
 | Predicate            | T -> boolean |  boolean test(T t)  |
-| Function             | T -> R | R apply(T t)              |
+| Function             | T -> R       | R apply(T t)              |
 | Supplier	       | Nothing -> T |	T get()             |
 | Consumer 	       | T -> Nothing |	void accept(T t)    |
 | UnaryOperator	       | T -> T	      |                     |
