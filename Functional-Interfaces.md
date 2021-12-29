@@ -1,9 +1,3 @@
-## Lambdas in Java 8
-Java 8 brought a powerful new syntactic improvement in the form of lambda expressions. A lambda is an anonymous function that we can handle as a first-class language citizen. For instance, we can pass it to or return it from a method.
-
-Before Java 8, we would usually create a class for every case where we needed to encapsulate a single piece of functionality. This implied a lot of unnecessary boilerplate code to define something that served as a primitive function representation.
-
-## Functional interface
 Functional interfaces are interfaces that contain exactly one abstract method. These interfaces are also called Single Abstract Method Interface (SAM Interface) and its implementation may be treated as lambda expressions.
 
 It's recommended that all functional interfaces have an informative `@FunctionalInterface` annotation. This clearly communicates the purpose of the interface, and also allows a compiler to generate an error if the annotated interface does not satisfy the conditions. This annotation is not necessary but is highly recommended while creating Functional Interfaces.
