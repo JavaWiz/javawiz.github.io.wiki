@@ -49,14 +49,14 @@ Java 8 introduced many functional interfaces in Java 8 as a part of the java.uti
 
 All of these are a part of 6 main families which are:
 
-| Functional Interface | Funtion Type | Method              |
-| -------------------- | ------------ | ------------------- |
-| Predicate            | T -> boolean |  boolean test(T t)  |
-| Function             | T -> R       | R apply(T t)              |
-| Supplier	       | Nothing -> T |	T get()             |
-| Consumer 	       | T -> Nothing |	void accept(T t)    |
-| UnaryOperator	       | T -> T	      |                     |
-| BinaryOperator       | (T, U) -> R  |	maxBy(Comparator<? super T> comparator), minBy(Comparator<? super T> comparator) |
+| Functional Interface | Funtion Type         | Method              |
+| -------------------- | -------------------- | ------------------- |
+| Predicate            | T -> boolean         |  boolean test(T t)  |
+| Function             | T -> R               | R apply(T t)              |
+| Supplier	       | Nothing -> T         |	T get()             |
+| Consumer 	       | T -> Nothing         |	void accept(T t)    |
+| UnaryOperator	       | T -> T	              |                     |
+| BinaryOperator       | (T, U) -> R          |	maxBy(Comparator<? super T> comparator), minBy(Comparator<? super T> comparator) |
 
 
 ### Functions
