@@ -57,3 +57,80 @@ All of these are a part of 6 main families which are:
 | Consumer 	       | T -> Nothing         |	void accept(T t)    |
 | UnaryOperator	       | T -> T	              |                     |
 | BinaryOperator       | (T, U) -> R          |	maxBy(Comparator<? super T> comparator), minBy(Comparator<? super T> comparator) |
+
+### Avoid Overloading Methods With Functional Interfaces as Parameters
+
+We should use methods with different names to avoid collisions:
+```
+public interface Processor {
+    String process(Callable<String> c) throws Exception;
+    String process(Supplier<String> s);
+}
+
+public class ProcessorImpl implements Processor {
+    @Override
+    public String process(Callable<String> c) throws Exception {
+        // implementation details
+    }
+
+    @Override
+    public String process(Supplier<String> s) {
+        // implementation details
+    }
+}
+```
+At first glance, this seems reasonable, but any attempt to execute either of the ProcessorImpl‘s methods:
+```
+String result = processor.process(() -> "abc");
+```
+Ends with an error with the following message:
+```
+Exception in thread "main" java.lang.Error: Unresolved compilation problem: 
+	The method process(Callable<String>) is ambiguous for the type Processor
+```
+To solve this problem, we have two options. The first option is to use methods with different names:
+```
+String processWithCallable(Callable<String> c) throws Exception;
+
+String processWithSupplier(Supplier<String> s);
+```
+The second option is to perform casting manually, which is not preferred:
+```
+String result = processor.process((Supplier<String>) () -> "abc");
+```
+### Use “Effectively Final” Variables
+Accessing a non-final variable inside lambda expressions will cause a compile-time error, but that doesn’t mean that we should mark every target variable as final.
+
+According to the “effectively final” concept, a compiler treats every variable as final as long as it is assigned only once.
+
+It's safe to use such variables inside lambdas because the compiler will control their state and trigger a compile-time error immediately after any attempt to change them.
+
+For example, the following code will not compile:
+````
+public void method() {
+    String localVariable = "Local";
+    Foo foo = parameter -> {
+        String localVariable = parameter;
+        return localVariable;
+    };
+}
+```
+The compiler will inform us that:
+
+Variable 'localVariable' is already defined in the scope.
+This approach should simplify the process of making lambda execution thread-safe.
+
+### Protect Object Variables From Mutation
+One of the main purposes of lambdas is use in parallel computing, which means that they're really helpful when it comes to thread-safety.
+
+The “effectively final” paradigm helps a lot here, but not in every case. Lambdas can't change a value of an object from enclosing scope. But in the case of mutable object variables, a state could be changed inside lambda expressions.
+
+Consider the following code:
+```
+int[] total = new int[1];
+Runnable r = () -> total[0]++;
+r.run();
+```
+This code is legal, as total variable remains “effectively final,” but will the object it references have the same state after execution of the lambda? No!
+
+Keep this example as a reminder to avoid code that can cause unexpected mutations.
