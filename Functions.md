@@ -72,3 +72,63 @@ salaries.put("Samuel", 50000);
 salaries.replaceAll((name, oldValue) -> 
   name.equals("Freddy") ? oldValue : oldValue + 10000);
 ```
+### Don't Overuse Default Methods in Functional Interfaces
+We can easily add default methods to the functional interface. This is acceptable to the functional interface contract as long as there is only one abstract method declaration:
+```
+@FunctionalInterface
+public interface Foo {
+    String method(String string);
+    default void defaultMethod() {}
+}
+```
+Functional interfaces can be extended by other functional interfaces if their abstract methods have the same signature:
+```
+@FunctionalInterface
+public interface FooExtended extends Baz, Bar {}
+	
+@FunctionalInterface
+public interface Baz {	
+    String method(String string);	
+    default String defaultBaz() {}		
+}
+	
+@FunctionalInterface
+public interface Bar {	
+    String method(String string);	
+    default String defaultBar() {}	
+}
+```
+Just as with regular interfaces, extending different functional interfaces with the same default method can be problematic.
+
+For example, let's add the defaultCommon() method to the Bar and Baz interfaces:
+```
+@FunctionalInterface
+public interface Baz {
+    String method(String string);
+    default String defaultBaz() {}
+    default String defaultCommon(){}
+}
+
+@FunctionalInterface
+public interface Bar {
+    String method(String string);
+    default String defaultBar() {}
+    default String defaultCommon() {}
+}
+```
+In this case, we'll get a compile-time error:
+```
+interface FooExtended inherits unrelated defaults for defaultCommon() from types Baz and Bar...
+```
+To fix this, the defaultCommon() method should be overridden in the FooExtended interface. We can provide a custom implementation of this method; however, we can also reuse the implementation from the parent interface:
+```
+@FunctionalInterface
+public interface FooExtended extends Baz, Bar {
+    @Override
+    default String defaultCommon() {
+        return Bar.super.defaultCommon();
+    }
+}
+```
+It's important to note that we have to be careful. Adding too many default methods to the interface is not a very good architectural decision. This should be considered a compromise, only to be used when required for upgrading existing interfaces without breaking backward compatibility.
+
